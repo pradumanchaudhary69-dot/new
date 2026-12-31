@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy New Year 2027, Aarju! - Kuromi Edition</title>
+<style>
+  @import url('https://googleapis.com');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #2c163b 0%, #12081a 65%, #09040d 100%);
+    font-family: 'Quicksand', sans-serif;
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* Floating background particles */
+  .particle {
+    position: absolute;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+    opacity: 0.75;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(105vh) rotate(0deg) scale(0.8);
+      opacity: 0;
+    }
+    15% {
+      opacity: 0.85;
+    }
+    85% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translateY(-15vh) rotate(360deg) scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  /* Main Card */
+  .card {
+    width: 92%;
+    max-width: 440px;
+    background: rgba(26, 13, 38, 0.88);
+    border: 3px solid #ff66b2;
+    border-radius: 28px;
+    padding: 24px 24px 30px;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(255, 102, 178, 0.35), inset 0 0 20px rgba(168, 85, 247, 0.25);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 10;
+    transition: transform 0.3s ease;
+  }
+
+  /* Prominent Name Header */
+  .recipient-banner {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    color: #ffd166;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-shadow: 0 0 12px rgba(255, 209, 102, 0.5);
+  }
+
+  /* Cute CSS Kuromi Character */
+  .kuromi-wrap {
+    width: 150px;
+    height: 145px;
+    margin: 0 auto 12px;
+    position: relative;
+    animation: bounce 2.4s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+
+  /* Jester Ears */
+  .ear {
+    width: 46px;
+    height: 72px;
+    background: #1a1625;
+    border: 3px solid #0d0a12;
+    position: absolute;
+    top: 4px;
+    border-radius: 50% 50% 20% 20%;
+    z-index: 1;
+  }
+  .ear.left {
+    left: 14px;
+    transform: rotate(-28deg);
+  }
+  .ear.right {
+    right: 14px;
+    transform: rotate(28deg);
+  }
+  .pom {
+    width: 18px;
+    height: 18px;
+    background: #ff66b2;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    left: 11px;
+    box-shadow: 0 0 10px #ff66b2;
+  }
+
+  /* Hood & Face */
+  .hood {
+    width: 114px;
+    height: 96px;
+    background: #1a1625;
+    border: 3px solid #0d0a12;
+    border-radius: 55% 55% 48% 48%;
+    position: absolute;
+    bottom: 8px;
+    left: 18px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 10px;
+  }
+
+  /* Pink Skull Emblem */
+  .skull {
+    width: 24px;
+    height: 18px;
+    background: #ff66b2;
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    top: 10px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 4px;
+  }
+  .skull::before, .skull::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: #1a1625;
+    border-radius: 50%;
+  }
+
+  .face {
+    width: 88px;
+    height: 56px;
+    background: #ffffff;
+    border-radius: 50% 50% 45% 45%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .eyes {
+    width: 62px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .eye {
+    width: 14px;
+    height: 16px;
+    background: #1a1625;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+  /* Cheeky lashes */
+  .eye.left::before {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 3px;
+    background: #1a1625;
+    left: -4px;
+    top: 3px;
+    transform: rotate(20deg);
+  }
+  .eye.right::after {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 3px;
+    background: #1a1625;
+    right: -4px;
+    top: 3px;
+    transform: rotate(-20deg);
+  }
+
+  .blush-row {
+    width: 70px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2px;
+  }
+  .blush {
+    width: 12px;
+    height: 6px;
+    background: #ff99cc;
+    border-radius: 50%;
+  }
+
+  .nose {
+    width: 8px;
+    height: 5px;
+    background: #ff66b2;
+    border-radius: 50%;
+    margin-top: -5px;
+  }
+
+  .mouth {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1625;
+    line-height: 1;
+    margin-top: 1px;
+  }
+
+  /* Message Box */
+  .step-tag {
+    display: inline-block;
+    background: rgba(255, 102, 178, 0.2);
+    border: 1px solid #ff66b2;
+    color: #ff99cc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .message-area {
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeSlide 0.45s ease;
+  }
+
+  @keyframes fadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.55rem;
+    color: #ff80bf;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(255, 102, 178, 0.4);
+  }
+
+  p {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: #f3e8ff;
+  }
+
+  .name-highlight {
+    color: #ff80bf;
+    font-weight: 700;
+  }
+
+  .highlight-potato {
+    color: #ffd166;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.32rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* Button */
+  .btn {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #ff4da6, #9d4edd);
+    color: #fff;
+    border: none;
+    padding: 13px 28px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 77, 166, 0.45);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(255, 77, 166, 0.65);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transition: all 0.3s ease;
+  }
+  .dot.active {
+    background: #ff66b2;
+    transform: scale(1.3);
+    box-shadow: 0 0 8px #ff66b2;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="recipient-banner">✨ Special Delivery For Aarju ✨</div>
+
+    <!-- Animated Kuromi -->
+    <div class="kuromi-wrap" id="kuromi">
+      <div class="ear left"><div class="pom"></div></div>
+      <div class="ear right"><div class="pom"></div></div>
+      <div class="hood">
+        <div class="skull"></div>
+        <div class="face">
+          <div class="eyes">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+          </div>
+          <div class="blush-row">
+            <div class="blush"></div>
+            <div class="blush"></div>
+          </div>
+          <div class="nose"></div>
+          <div class="mouth" id="mouth">ω</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-tag" id="stepTag">1 / 4 • FOR AARJU 💜</div>
+
+    <div class="message-area" id="messageArea">
+      <h1>Thank You for 2026, Aarju 💜</h1>
+      <p>Thank you for being there in 2026, <span class="name-highlight">Aarju</span>, and making the year memorable. Really appreciate having you around!</p>
+    </div>
+
+    <button class="btn" id="nextBtn" onclick="nextSlide()">Next, Aarju ✨</button>
+
+    <div class="dots" id="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+<script>
+  const slides = [
+    {
+      tag: "1 / 4 • FOR AARJU 💜",
+      title: "Thank You for 2026, Aarju 💜",
+      text: `Thank you for being there in 2026, <span class="name-highlight">Aarju</span>, and making the year memorable. Really appreciate having you around!`,
+      mouth: "ω",
+      btn: "Next, Aarju ✨"
+    },
+    {
+      tag: "2 / 4 • NEW BEGINNINGS",
+      title: "Happy New Year, Aarju! 🎆🖤",
+      text: `Wishing you an amazing, happy, and successful New Year ahead, <span class="name-highlight">Aarju</span>! May 2027 bring you tons of smiles.`,
+      mouth: "◡",
+      btn: "Keep Going 💌"
+    },
+    {
+      tag: "3 / 4 • A LITTLE CONFESSION",
+      title: "Sorry for Grade 11, Aarju 🥺",
+      text: `I'm genuinely sorry for everything back in Grade 11, <span class="name-highlight">Aarju</span>. Looking back, I wish things had gone better between us.`,
+      mouth: "︵",
+      btn: "One Last Thing 👀"
+    },
+    {
+      tag: "4 / 4 • KUROMI MODE ACTIVATED",
+      title: "Listen Here, Aarju... 🥔💀",
+      text: `<span class="highlight-potato">"Aarju, you ungraduated potato!"</span>You didn't talk to me in Grade 12 even when I went to talk to you! Don't act too cool now 😤🖤`,
+      mouth: "▽",
+      btn: "Replay ↻"
+    }
+  ];
+
+  let current = 0;
+
+  function nextSlide() {
+    current = (current + 1) % slides.length;
+    const area = document.getElementById("messageArea");
+    const tag = document.getElementById("stepTag");
+    const btn = document.getElementById("nextBtn");
+    const mouth = document.getElementById("mouth");
+    const dots = document.querySelectorAll(".dot");
+
+    // Re-trigger animation
+    area.style.animation = "none";
+    void area.offsetWidth;
+    area.style.animation = "fadeSlide 0.45s ease";
+
+    tag.textContent = slides[current].tag;
+    area.innerHTML = `<h1>${slides[current].title}</h1><p>${slides[current].text}</p>`;
+    mouth.textContent = slides[current].mouth;
+    btn.textContent = slides[current].btn;
+
+    dots.forEach((d, idx) => {
+      d.classList.toggle("active", idx === current);
+    });
+
+    // Burst extra Kuromi icons on the final slide
+    if (current === slides.length - 1) {
+      for (let i = 0; i < 18; i++) {
+        setTimeout(createParticle, i * 60);
+      }
+    }
+  }
+
+  // Floating Kuromi skulls, hearts & potatoes
+  const icons = ["💀", "🖤", "💜", "🎀", "✨", "🥔"];
+  function createParticle() {
+    const el = document.createElement("div");
+    el.className = "particle";
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (16 + Math.random() * 18) + "px";
+    el.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 8000);
+  }
+
+  setInterval(createParticle, 450);
+</script>
+</body>
+</html>
